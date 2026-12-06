@@ -35,10 +35,9 @@ eksctl utils associate-iam-oidc-provider --region ap-south-1 --cluster EKS-1 --a
 
 
 create NodeGroup:
-eksctl create nodegroup --cluster=EKS-1 --region=ap-south-1 --name=node2 --node-type=t3.medium --nodes=3 -
--nodes-min=2 --nodes-max=4 --node-volume-size=20 --ssh-access --ssh-public-key=mustafakey-pair --
+eksctl create nodegroup --cluster=EKS-1 --region=us-east-2 --name=node2 --node-type=c7i-flex.large --nodes=2 
+--nodes-min=2 --nodes-max=4 --node-volume-size=20 --ssh-access --ssh-public-key=webserver --
 managed --asg-access --external-dns-access --full-ecr-access --appmesh-access --alb-ingress-access
-
 
 UPDATE CLUSTER:
 aws eks update-kubeconfig --name EKS-1 --region ap-south-1
